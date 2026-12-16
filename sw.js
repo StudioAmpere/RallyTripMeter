@@ -1,6 +1,6 @@
 // Offline-ondersteuning voor de rally tripmeter.
 // Verhoog VERSIE bij elke nieuwe upload, dan halen toestellen de nieuwe versie op.
-const VERSIE = 'tripmeter-v1';
+const VERSIE = 'tripmeter-v2';
 const BESTANDEN = [
   './',
   './index.html',
