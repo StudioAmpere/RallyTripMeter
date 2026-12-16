@@ -156,7 +156,28 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .panel{background:var(--bg);color:var(--ink);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;
   padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));-webkit-user-select:text;user-select:text}
 .panel h2{font-size:1.35rem;margin:0 0 4px}
-.panel h3{font-size:1.05rem;margin:18px 0 6px}
+.panel h3{font-size:1.1rem;margin:26px 0 8px;padding-top:22px;border-top:1px solid var(--line)}
+.panel .field{margin:10px 0}
+.helpbtn{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);text-align:left;font-weight:600;font-size:1.05rem}
+.helpbtn span{flex:1}
+.helpbtn small{display:block;font-weight:400;font-size:.9rem;color:var(--muted)}
+.helpbtn svg{width:22px;height:22px;flex:none;color:var(--muted)}
+.help details{border-top:1px solid var(--line)}
+.help details:last-of-type{border-bottom:1px solid var(--line)}
+.help summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 2px;font-weight:600;font-size:1.05rem;cursor:pointer}
+.help summary::-webkit-details-marker{display:none}
+.help summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-right:6px;transition:transform .15s}
+.help details[open] summary::after{transform:rotate(-135deg)}
+.help .body{padding:0 2px 18px;font-size:.97rem;line-height:1.5}
+.help .body p{color:var(--ink);margin:0 0 10px}
+.help .body ol,.help .body ul{margin:0 0 12px;padding-left:22px}
+.help .body li{margin:4px 0}
+.help .body h4{font-size:.95rem;margin:16px 0 6px}
+.help table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:.92rem}
+.help th,.help td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+.help th{color:var(--muted);font-weight:600}
+.help .intro{color:var(--muted);margin:6px 0 14px}
+@media (prefers-reduced-motion: reduce){.help summary::after{transition:none}}
 .panel p{margin:4px 0;color:var(--muted);font-size:.95rem;max-width:62ch}
 .field{display:flex;align-items:center;gap:10px;margin:8px 0}
 .field label{flex:1}
@@ -254,6 +275,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 <div class="sheet" id="sheet" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="setTitle">
     <div class="head"><h2 id="setTitle">Instellingen</h2><button class="pbtn" id="closeSet">Klaar</button></div>
+    <button class="helpbtn" id="helpBtn"><span>Handleiding<small>Hoe alles werkt, stap voor stap</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 
     <h3>Kalibratie</h3>
     <p>Zet de trip op 0 aan het begin van een ijkstuk met bekende afstand. Vul aan het eind de officiële afstand in en tik op Kalibreer.</p>
@@ -277,6 +299,144 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 
     <h3>Dagteller</h3>
     <div class="field"><label>Totaal op 0 zetten</label><button class="pbtn danger" id="totReset">Wis totaal</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="help" hidden>
+  <div class="panel help" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="head"><h2 id="helpTitle">Handleiding</h2><button class="pbtn" id="helpBack">Terug</button></div>
+    <p class="intro">Tik op een onderdeel om het te openen.</p>
+
+    <details open><summary>Snel starten</summary><div class="body">
+      <p>De GPS zet je aan met de oranje knop <b>Start</b> rechtsboven. De app gebruikt de GPS van je eigen toestel.</p>
+      <ol>
+        <li>Tik op <b>Start</b>.</li>
+        <li>De eerste keer vraagt het toestel om je locatie: kies <b>Sta toe</b>.</li>
+        <li>Wacht tot de stip naast de klok groen is.</li>
+        <li>Tik op het grote tripveld om de trip op 0 te zetten en rij weg.</li>
+        <li>Tik op <b>Pauze</b> als je stopt. De GPS gaat uit en de trip telt niet door.</li>
+      </ol>
+      <h4>Stip naast de klok</h4>
+      <table><tr><th>Kleur</th><th>Betekenis</th></tr>
+        <tr><td>Grijs</td><td>GPS uit</td></tr>
+        <tr><td>Oranje, knipperend</td><td>Zoekt GPS</td></tr>
+        <tr><td>Groen</td><td>Meet, met nauwkeurigheid in meters</td></tr>
+        <tr><td>Rood</td><td>Zwak signaal of geen toestemming</td></tr></table>
+      <h4>Locatie geweigerd?</h4>
+      <table><tr><th>Toestel</th><th>Waar zet je het aan</th></tr>
+        <tr><td>iPhone</td><td>Instellingen › Privacy en beveiliging › Locatievoorzieningen › Safari-websites › Bij gebruik van app, en Precieze locatie aan</td></tr>
+        <tr><td>Android</td><td>Instellingen › Locatie aan. Geef daarna in Chrome de site toestemming via het slotje naast het adres</td></tr></table>
+      <p>Laad de app daarna opnieuw en tik weer op Start.</p>
+    </div></details>
+
+    <details><summary>Het scherm</summary><div class="body">
+      <table><tr><th>Groep</th><th>Wat staat erin</th></tr>
+        <tr><td>Rit</td><td>Totaal gereden, snelheid, koers in graden</td></tr>
+        <tr><td>Aanwijzingen</td><td>Trip, ±10 m, vorige 0 terug, aftellen</td></tr>
+        <tr><td>Regelmatigheid</td><td>Gemiddelde, te vroeg of te laat, sectiegegevens</td></tr></table>
+      <ul>
+        <li><b>Groep inklappen:</b> tik op de kop. Je ziet dan een korte samenvatting.</li>
+        <li><b>Cyaan rand:</b> dit onderdeel loopt. Bij een ingeklapte groep staat er een cyaan bolletje voor de titel.</li>
+        <li><b>Oranje:</b> knoppen om iets te starten, en kort oplichten als je tikt.</li>
+        <li><b>Maan-icoon:</b> wisselt tussen dag- en nachtweergave.</li>
+      </ul>
+    </div></details>
+
+    <details><summary>Aanwijzingen: optellen en aftellen</summary><div class="body">
+      <h4>Optellen (trip)</h4>
+      <ul>
+        <li><b>Op 0 zetten:</b> tik op het grote tripveld.</li>
+        <li><b>Bijstellen:</b> tik op −10 m of +10 m.</li>
+        <li><b>Per ongeluk op 0 gezet:</b> tik op Vorige 0 terug. Dit werkt één stap terug.</li>
+      </ul>
+      <h4>Aftellen</h4>
+      <ol>
+        <li>Tik op 50, 100, 200 of 500. De aftelling start meteen.</li>
+        <li>Tik meerdere knoppen snel achter elkaar om op te tellen: 50, 100, 100 wordt 250 m.</li>
+        <li>Of typ een eigen afstand in meters en tik op Start.</li>
+      </ol>
+      <table><tr><th>Wat je ziet</th><th>Betekenis</th></tr>
+        <tr><td>Getal in meters</td><td>Resterende afstand</td></tr>
+        <tr><td>Oranje vlak</td><td>Laatste 50 m</td></tr>
+        <tr><td>Groen met Nu</td><td>Je bent er</td></tr>
+        <tr><td>Groen met +20 m</td><td>Je bent 20 m voorbij</td></tr></table>
+      <ul>
+        <li>Tussen twee tikken mag maximaal 4 seconden zitten.</li>
+        <li>Tik op het aftelvlak om de aftelling te stoppen.</li>
+        <li>−10 m betekent dat je minder reed, dus de resterende afstand wordt groter.</li>
+        <li>Op Android trilt het toestel bij naderen en op 0. Een iPhone trilt niet.</li>
+      </ul>
+    </div></details>
+
+    <details><summary>Regelmatigheid</summary><div class="body">
+      <p>De app vergelijkt wat je in een sectie reed met wat je bij het opgelegde gemiddelde had moeten rijden, in seconden.</p>
+      <ol>
+        <li>Vul het opgelegd gemiddelde in, bijvoorbeeld 36,00 km/u.</li>
+        <li>Tik op <b>Start nu</b>, of op <b>Op hele minuut</b> om op de volgende hele minuut te starten.</li>
+        <li>Rij en houd het verschil in de gaten.</li>
+        <li>Tik op <b>Stop sectie</b> aan het eind.</li>
+      </ol>
+      <table><tr><th>Je ziet</th><th>Betekenis</th><th>Je doet</th></tr>
+        <tr><td>+5 s, blauw</td><td>Te vroeg</td><td>Rustiger rijden</td></tr>
+        <tr><td>0 s, groen</td><td>Op schema</td><td>Zo doorgaan</td></tr>
+        <tr><td>−5 s, rood</td><td>Te laat</td><td>Iets sneller rijden</td></tr></table>
+      <p>Zet de klok gelijk met de officiële rittijd (Instellingen › Klok). Wisselt het gemiddelde, stop dan de sectie en start een nieuwe.</p>
+    </div></details>
+
+    <details><summary>Instellingen</summary><div class="body">
+      <h4>Kalibratie</h4>
+      <ol>
+        <li>Zoek een stuk met bekende afstand, minimaal 0,2 km.</li>
+        <li>Zet de trip op 0 aan het begin en rij het stuk.</li>
+        <li>Vul aan het eind de officiële afstand in km in en tik op Kalibreer.</li>
+      </ol>
+      <h4>Klok</h4>
+      <ul>
+        <li><b>Synchroniseer:</b> tik precies als de officiële klok op een hele minuut springt.</li>
+        <li><b>Correctie in seconden:</b> vul de afwijking zelf in, bijvoorbeeld −1,5.</li>
+      </ul>
+      <h4>Meting</h4>
+      <ul>
+        <li><b>Stap voor +/−:</b> standaard 10 m.</li>
+        <li><b>GPS-grens:</b> standaard 25 m. Hoger zetten helpt in bos of stad, maar is minder precies.</li>
+      </ul>
+    </div></details>
+
+    <details><summary>Afstandsbediening</summary><div class="body">
+      <p>Een Bluetooth-knop die zich gedraagt als toetsenbord: een bladomslagknop, presentatieklikker of minitoetsenbord. Een selfie-knopje werkt niet.</p>
+      <ol>
+        <li>Koppel de knop via Bluetooth op je toestel.</li>
+        <li>Tik één keer op het scherm en open Instellingen.</li>
+        <li>Druk op de knop en kijk bij Laatst ontvangen toets.</li>
+        <li>Tik bij een actie op Koppel en druk op de knop.</li>
+      </ol>
+      <table><tr><th>Actie</th><th>Standaardtoets</th></tr>
+        <tr><td>Trip op 0</td><td>Enter of spatie</td></tr>
+        <tr><td>+10 m / −10 m</td><td>Pijl omhoog / omlaag</td></tr>
+        <tr><td>Vorige 0 terug</td><td>Backspace of pijl links</td></tr>
+        <tr><td>Aftelling opnieuw</td><td>Pijl rechts</td></tr></table>
+    </div></details>
+
+    <details><summary>Tips en beperkingen</summary><div class="body">
+      <ul>
+        <li><b>Scherm vergrendeld of andere app:</b> de meting stopt. Op een tablet kan gesplitst scherm wel.</li>
+        <li><b>Tunnel of bos:</b> na herstel telt de app in een rechte lijn bij.</li>
+        <li><b>Batterij:</b> kost evenveel als navigeren. Gebruik een autolader en de nachtweergave.</li>
+        <li><b>Beginscherm:</b> iPhone: Safari › Deel › Zet op beginscherm. Android: Chrome › menu › App installeren.</li>
+        <li><b>Per toestel:</b> tellers, kalibratie en knoppen worden per toestel bewaard.</li>
+      </ul>
+    </div></details>
+
+    <details><summary>Problemen oplossen</summary><div class="body">
+      <table><tr><th>Probleem</th><th>Oplossing</th></tr>
+        <tr><td>Stip blijft knipperen</td><td>Ga naar buiten. De eerste fix kan een minuut duren</td></tr>
+        <tr><td>Trip loopt niet op</td><td>Controleer of er Pauze staat en de stip groen is</td></tr>
+        <tr><td>Afstand wijkt steeds af</td><td>Kalibreer op een bekend stuk</td></tr>
+        <tr><td>Scherm gaat uit</td><td>Zet automatisch vergrendelen tijdelijk op Nooit</td></tr>
+        <tr><td>Afstandsknop doet niets</td><td>Tik eerst op het scherm, zodat geen invoerveld actief is</td></tr>
+        <tr><td>Te vroeg/te laat klopt niet</td><td>Zet de klok gelijk en controleer het gemiddelde</td></tr>
+        <tr><td>Koers is een streepje</td><td>Verschijnt pas boven ongeveer 4 km/u</td></tr></table>
+    </div></details>
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -544,6 +704,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
     learning=null;stepLabels();save(true);$('sheet').hidden=true;
   }
   $('setBtn').onclick=openSet;$('closeSet').onclick=closeSet;
+  $('helpBtn').onclick=function(){$('help').hidden=false;$('help').querySelector('.panel').scrollTop=0};
+  $('helpBack').onclick=function(){$('help').hidden=true};
+  $('help').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
   $('sheet').addEventListener('click',function(e){if(e.target===this)closeSet()});
   $('calBtn').onclick=function(){
     var off=num($('offIn').value)*1000;
